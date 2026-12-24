@@ -7,24 +7,11 @@ import org.hibernate.Transaction;
 import org.springframework.stereotype.Repository;
 
 import com.cdac.model.Student;
+
 @Repository
 public class StudentDAO {
 	
-	public boolean saveStudent(Student student) {
-		Transaction transaction=null;
-		try(Session session=HibernateUtil.getFactory().openSession()) {
-			transaction=session.beginTransaction();
-			session.save(student);
-			transaction.commit();
-			return true;
-		} catch (Exception e) {
-			if (transaction!=null) {
-				transaction.rollback();
-			}	
-			return false;
-		}
-	}
-	
+
 	public Student getStudentById(int sid) {
 		try(Session session=HibernateUtil.getFactory().openSession()) {
 			return session.get(Student.class, sid);
@@ -50,4 +37,50 @@ public class StudentDAO {
 		}
 		
 	}
+
+	public boolean deleteStudent(int sid) {
+		Transaction transaction=null;
+		try(Session session=HibernateUtil.getFactory().openSession()) {
+			transaction=session.beginTransaction();
+			Student student = session.get(Student.class, sid);
+
+            if (student == null) {
+                transaction.rollback();
+                return false;
+            }
+
+			session.delete(sid);
+			transaction.commit();
+			return true;
+		} catch (Exception e) {
+			if (transaction!=null) {
+				transaction.rollback();
+			}	
+			return false;
+		}
+	}
+	public boolean updateStudent(Student student) {
+
+        Transaction transaction = null;
+
+        try (Session session = HibernateUtil.getFactory().openSession()) {
+
+            transaction = session.beginTransaction();
+
+            session.update(student);
+
+            transaction.commit();
+
+            return true;
+
+        } catch (Exception e) {
+
+            if (transaction != null) {
+                transaction.rollback();
+            }
+
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

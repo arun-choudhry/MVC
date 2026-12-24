@@ -14,7 +14,7 @@ import com.cdac.model.User;
 public class StudentController {
 	private boolean isStudent(HttpSession session) {
 		User user = (User)session.getAttribute("loggedUser");
-		return user != null && ("ROLE_STUDENT".equals(user.getRole()));
+		return user != null && ("STUDENT".equals(user.getRole()));
 	}
 	@GetMapping("/Dashboard")
 	public String dashboard(HttpSession session, RedirectAttributes redirectAttributes) {
@@ -28,4 +28,5 @@ public class StudentController {
 		        return "redirect:/Login";
 		}
 	}
+	
 }

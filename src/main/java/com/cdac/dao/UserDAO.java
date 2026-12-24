@@ -4,24 +4,39 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.stereotype.Repository;
 
+import com.cdac.model.Student;
 import com.cdac.model.User;
 @Repository
 public class UserDAO {
 	
-	public boolean registerUser(User user) {
-		Transaction transaction=null;
-		try(Session session = HibernateUtil.getFactory().openSession()) {
-			transaction = session.beginTransaction();
-			session.save(user);
-			transaction.commit();
-			return true;
-		} catch (Throwable e) {
-			if (transaction!=null) {
-				transaction.rollback();
-			}
-			return false;
-		}
+	public boolean registerUser(User user, Student student) {
+	    Session session = null;
+	    Transaction transaction = null;
+	    try {
+	        session = HibernateUtil.getFactory().openSession();
+	        transaction = session.beginTransaction();
+
+	        user.setStudent(student);
+	        student.setUser(user);
+
+	        session.save(student);
+	        session.save(user);
+
+	        transaction.commit();
+	        return true;
+	    } catch (Exception e) {
+	        e.printStackTrace(); 
+	        if (transaction != null && transaction.isActive()) {
+	            transaction.rollback();
+	        }
+	        return false;
+	    } finally {
+	        if (session != null && session.isOpen()) {
+	            session.close();
+	        }
+	    }
 	}
+
 	public boolean updateUser(User user) {
 		Transaction transaction=null;
 		try(Session session = HibernateUtil.getFactory().openSession()) {

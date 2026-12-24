@@ -42,7 +42,7 @@ public class LoginController {
 
         session.setAttribute("loggedUser", user);
 
-        if ("ROLE_ADMIN".equals(user.getRole())) {
+        if ("ADMIN".equals(user.getRole())) {
 
             redirectAttributes.addFlashAttribute(
                 "success", "Admin login successful!"
@@ -51,7 +51,7 @@ public class LoginController {
             return "redirect:/Admin/Dashboard";
         }
 
-        else if ("ROLE_STUDENT".equals(user.getRole())) {
+        else if ("STUDENT".equals(user.getRole())) {
 
             redirectAttributes.addFlashAttribute(
                 "success", "Student login successful!"
